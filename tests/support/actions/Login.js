@@ -38,6 +38,10 @@ export class Login {
         const loggedUser = this.page.locator('.logged-user')
         await expect(loggedUser).toHaveText(`Olá, ${username}`)
     }
+    //input[@placeholder="CAIXA" and @name="username"]
+    //input[@name="password"]
+    //button[@type="submit" and contains(text(),"Autenticar")]
+
 
 
 }
