@@ -1,0 +1,78 @@
+{
+  "duplicate": {
+    "title": "Kingdom",
+    "overview": "Na Coreia feudal, uma misteriosa praga transforma pessoas em zumbis, enquanto o príncipe herdeiro investiga uma conspiração política em meio ao caos.",
+    "company": "Paramount Pictures",
+    "release_year": 2019,
+    "featured": true,
+    "cover": "/covers/series/kingdom.jpg",
+    "seasons": 2
+  },
+  "to_remove": {
+    "title": "Black Summer",
+    "overview": "Nos primeiros dias de um apocalipse zumbi, uma mãe embarca em uma jornada brutal para reencontrar sua filha desaparecida.",
+    "company": "Walt Disney Studios",
+    "release_year": 2019,
+    "featured": false,
+    "cover": "/covers/series/black-summer.png",
+    "seasons": 2
+  },
+  "create": {
+    "data": [
+      {
+        "title": "Z Nation",
+        "overview": "Três anos após o surto zumbi, um grupo precisa transportar o único sobrevivente de uma mordida até um laboratório, pois seu sangue pode conter a cura.",
+        "company": "Columbia Pictures",
+        "release_year": 2014,
+        "featured": false,
+        "cover": "/covers/series/z-nation.jpg",
+        "seasons": 5
+      },
+      {
+        "title": "All of Us Are Dead",
+        "overview": "Estudantes ficam presos em uma escola após um experimento dar errado e desencadear uma infecção zumbi que se espalha rapidamente.",
+        "company": "Netflix",
+        "release_year": 2022,
+        "featured": true,
+        "cover": "/covers/series/all-of-us-are-dead.jpg",
+        "seasons": 1
+      },
+      {
+        "title": "iZombie",
+        "overview": "Uma estudante de medicina se transforma em zumbi e passa a trabalhar no necrotério para se alimentar de cérebros, ajudando a polícia a resolver crimes ao acessar memórias das vítimas.",
+        "company": "Amazon Studios",
+        "release_year": 2015,
+        "featured": false,
+        "cover": "/covers/series/i-zombie.jpg",
+        "seasons": 5
+      }
+    ]
+  },
+  "search": {
+    "input": "walking",
+    "output": [
+      "The Walking Dead",
+      "Fear the Walking Dead"
+    ],
+    "data": [
+      {
+        "title": "The Walking Dead",
+        "overview": "Após um apocalipse zumbi, um grupo de sobreviventes liderado por um ex-xerife luta para encontrar abrigo, recursos e segurança enquanto enfrenta mortos-vivos e ameaças humanas.",
+        "company": "Warner Bros. Pictures",
+        "release_year": 2010,
+        "featured": true,
+        "cover": "/covers/series/the-walking-dead.jpg",
+        "seasons": 11
+      },
+      {
+        "title": "Fear the Walking Dead",
+        "overview": "Ambientada no início do apocalipse zumbi, a série acompanha diferentes famílias tentando sobreviver ao colapso da sociedade.",
+        "company": "Fox Entertainment",
+        "release_year": 2015,
+        "featured": false,
+        "cover": "/covers/series/fear-the-walking-dead.jpg",
+        "seasons": 8
+      }
+    ]
+  }
+}

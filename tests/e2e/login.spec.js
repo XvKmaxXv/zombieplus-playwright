@@ -14,8 +14,8 @@ test('Logar com email e senha errado' , async ({page})=> {
     await page.login.visit()
     await page.login.submit('admin@zombieplus.com' , 'pwd1234')
     
-    const message = 'Oops!Ocorreu um erro ao tentar efetuar o login. Por favor, verifique suas credenciais e tente novamente.'
-    await page.toast.containText(message)
+    const message = 'Ocorreu um erro ao tentar efetuar o login. Por favor, verifique suas credenciais e tente novamente.'
+    await page.popup.haveText(message)
 })
 
 test('Logar com email em braco' , async ({page})=> {
@@ -48,5 +48,5 @@ test('Logar com credenciais incorretas.' , async ({page})=> {
     await page.login.submit('www.matheus@teste.com' , '123')
 
     const message = 'Ocorreu um erro ao tentar efetuar o login. Por favor, verifique suas credenciais e tente novamente.'
-    await page.login.alertHaveTextToast(message)
+    await page.popup.haveText(message)
 })
