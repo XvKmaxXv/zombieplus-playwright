@@ -1,23 +1,15 @@
-const {expect} = require('@playwright/test')
+import { expect } from '@playwright/test'
 
 export class Popup {
+  constructor(page) {
+    this.page = page
+  }
 
-    constructor(page) {
-        this.page = page
-    }
+  async haveText(message) {
+    await expect(this.page.locator('.swal2-html-container')).toHaveText(message)
+  }
 
-    async haveText (message) {
-        const element = this.page.locator('.swal2-html-container')
-        await expect(element).toHaveText(message)
-        //await page.waitForTimeout(3000)
-
-    }
-
-    async clickOkPoup() {
-        await this.page.getByRole('button', { name: 'Ok' }).click()
-
-
-
-    }
-
+  async clickOk() {
+    await this.page.getByRole('button', { name: 'Ok' }).click()
+  }
 }

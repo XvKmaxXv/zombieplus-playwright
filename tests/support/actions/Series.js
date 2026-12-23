@@ -1,80 +1,60 @@
-const { expect } = require('@playwright/test')
+import { expect } from '@playwright/test'
 
 export class Series {
-    constructor(page) {
-        this.page = page
+  constructor(page) {
+    this.page = page
+  }
+
+  async visit() {
+    await this.page.getByRole('link', { name: 'Séries de TV' }).click()
+  }
+
+  async goForm() {
+    await this.page.locator('a[href$="register"]').click()
+  }
+
+  async submit() {
+    await this.page.getByRole('button', { name: 'Cadastrar' }).click()
+  }
+
+  async create(serie) {
+    await this.goForm()
+    await this.page.locator('#title').fill(serie.title)
+    await this.page.getByLabel('Sinopse').fill(serie.overview)
+
+    await this.selectOption('#select_company_id', serie.company)
+    await this.selectOption('#select_year', serie.release_year)
+
+    await this.page.getByLabel('Temporadas').fill(serie.seasons.toString())
+    await this.page.locator('input[name=cover]').setInputFiles('tests/support/fixtures' + serie.cover)
+
+    if (serie.featured) {
+      await this.page.locator('.featured .react-switch').click()
     }
 
-    async create(serie) {
+    await this.submit()
+  }
 
-        await this.goForm()
-        await this.page.locator('#title').fill(serie.title)
-        //await this.page.locator('#overview').fill(overview)
-        await this.page.getByLabel('Sinopse').fill(serie.overview)
-        await this.page.locator('#select_company_id .react-select__dropdown-indicator')
-            .click()
+  async selectOption(field, option) {
+    await this.page.locator(`${field} .react-select__dropdown-indicator`).click()
+    await this.page.locator('.react-select__option').filter({ hasText: option }).click()
+  }
 
-        await this.page.locator('.react-select__option')
-            .filter({ hasText: serie.company })
-            .click()
+  async search(target) {
+    await this.page.getByPlaceholder('Busque pelo nome').fill(target)
+    await this.page.locator('.actions button').click()
+  }
 
-        await this.page.locator('#select_year .react-select__dropdown-indicator')
-            .click()
+  async remove(title) {
+    await this.page.getByRole('row', { name: title }).getByRole('button').click()
+    await this.page.locator('.confirm-removal').click()
+  }
 
-        await this.page.locator('.react-select__option')
-            .filter({ hasText: serie.release_year })
-            .click()
+  async tableHave(content) {
+    await expect(this.page.getByRole('row')).toContainText(content)
+  }
 
-        await this.page.getByLabel('Temporadas').fill(serie.seasons.toString())
-
-        await this.page.locator('input[name=cover]')
-            .setInputFiles('tests/support/fixtures' + serie.cover)
-
-
-        if (serie.featured) {
-            await this.page.locator('.featured .react-switch').click()
-        }    
-        
-
-        await this.submit()
-    }
-
-    async acessSeries() {
-        await this.page.getByRole('link', { name: 'Séries de TV' }).click()
-
-
-    }
-
-    async goForm() {
-        await this.page.locator('a[href$="register"]').click()
-    }
-
-    async submit() {
-        await this.page.getByRole('button' , {name: 'Cadastrar'}).click()
-    }
-
-    async remove(title) {
-        await this.page.getByRole('row' ,  {name: title}).getByRole('button').click()
-        await this.page.click('.confirm-removal')
-    }
-
-    async alertHaveText(target) {
-        await expect(this.page.locator('.alert')).toHaveText(target)
-    }
-
-    async search (target) {
-        await this.page.getByPlaceholder('Busque pelo nome').fill(target)
-        await this.page.click('.actions button')
-    }
-
-    async tableHave(content) {
-        const rows = this.page.getByRole('row')
-        await expect(rows).toContainText(content)
-    }
-
-    async remove(title) {
-        await this.page.getByRole('row' ,  {name: title}).getByRole('button').click()
-        await this.page.click('.confirm-removal')
-    }
-
+  async alertHaveText(target) {
+    await expect(this.page.locator('.alert')).toHaveText(target)
+  }
 }

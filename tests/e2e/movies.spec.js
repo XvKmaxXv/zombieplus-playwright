@@ -1,136 +1,75 @@
-const { test , expect } = require('../support')
+import { test, expect } from '../support'
+import { deleteMovies } from '../support/database'
+import data from '../support/fixtures/movies.json'
 
-const data = require('../support/fixtures/movies.json')
-
-const { executeSql } = require('../support/database')
-
-
-test('deve poder cadastrar um novo filme', async ({ page }) => {
-
-    //é importante estar logado
+test.describe('Filmes', () => {
+  test('deve cadastrar um novo filme', { tag: '@MOV0001' }, async ({ page }) => {
     const movie = data.create
+    await deleteMovies(movie.title)
 
-    //executeSql(`DELETE FROM public.movies where title = '${movie.title}';`)
-    const safeTitle = movie.title.replace(/'/g, "''");
-    const result = await executeSql(
-        `DELETE FROM public.movies WHERE title = '${safeTitle}';`
-    )
-      
-    //console.log('DELETE afetou:', result.rowCount)
-
-    await page.login.do('admin@zombieplus.com', 'pwd123' , 'Admin')
-    //await page.movies.create(movie.title, movie.overview, movie.company, movie.release_year)
+    await page.login.asAdmin()
     await page.movies.create(movie)
-    const message =`O filme '${movie.title}' foi adicionado ao catálogo.`
-    await page.popup.haveText(message)
 
+    await page.popup.haveText(`O filme '${movie.title}' foi adicionado ao catálogo.`)
+  })
 
-})
-
-test ('deve poder remover um filme' , async ({page , request}) => {
-
+  test('deve remover um filme', { tag: '@MOV0002' }, async ({ page, request }) => {
     const movie = data.to_remove
-
-    const safeTitle = movie.title.replace(/'/g, "''");
-    //console.log('Teste' + safeTitle + movie)
-    const result = await executeSql(
-        `DELETE FROM public.movies WHERE title = '${safeTitle}';`
-    )
-      
-    console.log('DELETE afetou:', result.rowCount)
-    
+    await deleteMovies(movie.title)
     await request.api.postMovie(movie)
 
-    await page.login.do('admin@zombieplus.com', 'pwd123' , 'Admin')
-    
-
-    //td[text() = "A Noite dos Mortos-Vivos"]/..//button
+    await page.login.asAdmin()
     await page.movies.remove(movie.title)
-    const message ='Filme removido com sucesso.'
-    await page.popup.haveText(message)
-    
 
-})
+    await page.popup.haveText('Filme removido com sucesso.')
+    await expect(page.getByRole('row', { name: movie.title })).toHaveCount(0)
+  })
 
-test('nao deve cadastrar quando os campos obrigatorios nao forem peernchidos', async ({ page }) => {
-    
-    await page.login.do('admin@zombieplus.com', 'pwd123', 'Admin')
-    await page.movies.goForm()
-    await page.movies.submit()
+  test(
+    'não deve cadastrar quando os campos obrigatórios não são preenchidos',
+    { tag: '@MOV0003' },
+    async ({ page }) => {
+      await page.login.asAdmin()
+      await page.movies.goForm()
+      await page.movies.submit()
 
-    await page.movies.alertHaveText([
+      await page.movies.alertHaveText([
         'Campo obrigatório',
         'Campo obrigatório',
         'Campo obrigatório',
         'Campo obrigatório'
-    ])
+      ])
+    }
+  )
 
+  test(
+    'não deve cadastrar quando o título já existe',
+    { tag: '@MOV0004' },
+    async ({ page, request }) => {
+      const movie = data.duplicate
+      await deleteMovies(movie.title)
+      await request.api.postMovie(movie)
 
-    
+      await page.login.asAdmin()
+      await page.movies.create(movie)
 
-}) 
+      await page.popup.haveText(
+        `O título '${movie.title}' já consta em nosso catálogo. Por favor, verifique se há necessidade de atualizações ou correções para este item.`
+      )
+    }
+  )
 
-test('nao deve cadastrar quando o titulo ja é duplicado', async ({ page , request }) => {
-
-    
-    //é importante estar logado
-    const movie = data.duplicate
-    
-    const safeTitle = movie.title.replace(/'/g, "''");
-    const result = await executeSql(
-        `DELETE FROM public.movies WHERE title = '${safeTitle}';`
-    )
-      
-    //console.log('DELETE afetou:', result.rowCount)
-    await request.api.postMovie(movie)
-    
-    await page.login.do('admin@zombieplus.com', 'pwd123' , 'Admin')
-    
-
-    await page.movies.create(movie)
-    const message =`O título '${movie.title}' já consta em nosso catálogo. Por favor, verifique se há necessidade de atualizações ou correções para este item.`
-    await page.popup.haveText(message)
-
-
-})
-
-test ('deve realizar busca pelo termo zumbi' , async ({page , request }) => {
+  test('deve buscar filmes pelo termo zumbi', { tag: '@MOV0005' }, async ({ page, request }) => {
     const movies = data.search
+    await deleteMovies(...movies.data.map((movie) => movie.title))
 
-    for (const m of movies.data) {
-        const safeTitle = m.title.replace(/'/g, "''");
-    
-        const result = await executeSql(
-            `DELETE FROM public.movies WHERE title = '${safeTitle}';`
-        )
-    
-        console.log('DELETE afetou:', result.rowCount)
+    for (const movie of movies.data) {
+      await request.api.postMovie(movie)
     }
 
-    for (const m of movies.data) {
-        await request.api.postMovie(m)
-    }
-
-    await page.login.do('admin@zombieplus.com', 'pwd123' , 'Admin')
+    await page.login.asAdmin()
     await page.movies.search(movies.input)
 
     await page.movies.tableHave(movies.outputs)
-}) 
-
-
-/*
-Usar o foreach em outros casos quando nao preciso garantir que os dados estao sendo excluidos
-
-movies.data.forEach(async (m) => {
-        const safeTitle = m.title.replace(/'/g, "''");
-        const result = await executeSql(
-            `DELETE FROM public.movies WHERE title = '${safeTitle}';`
-        )
-        console.log('DELETE afetou:', result.rowCount)
-    })
-
-movies.data.forEach(async (m) => {
-        await request.api.postMovie(m)
-    })
-
-*/
+  })
+})

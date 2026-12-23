@@ -1,119 +1,84 @@
-const { test , expect } = require('../support')
+import { test, expect } from '../support'
+import { deleteSeries } from '../support/database'
+import data from '../support/fixtures/series.json'
 
-const data = require('../support/fixtures/series.json')
+test.describe('Séries', () => {
+  test('deve cadastrar novas séries', { tag: '@SER0001' }, async ({ page }) => {
+    const series = data.create.data
+    await deleteSeries(...series.map((serie) => serie.title))
 
-const { executeSql } = require('../support/database')
-const { request } = require('http')
+    await page.login.asAdmin()
+    await page.series.visit()
 
-
-test ('deve poder cadastrar novas series' , async ({page}) =>{
-
-    const series = data.create
-
-    for (const s of series.data) {
-        const safeTitle = s.title.replace(/'/g, "''");
-    
-        const result = await executeSql(
-            `DELETE FROM public.tvshows WHERE title = '${safeTitle}';`
-        )
-    
-        console.log('DELETE afetou:', result.rowCount)
+    for (const serie of series) {
+      await page.series.create(serie)
+      await page.popup.haveText(`A série '${serie.title}' foi adicionada ao catálogo.`)
+      await page.popup.clickOk()
     }
+  })
 
-    await page.login.do('admin@zombieplus.com', 'pwd123' , 'Admin')
-
-    await page.series.acessSeries()
-
-    for (const s of series.data) {
-        await page.series.create(s)
-        const message =`A série '${s.title}' foi adicionada ao catálogo.`
-        await page.popup.haveText(message)
-
-        await page.popup.clickOkPoup()
-
-    }
-
-})
-
-test ('deve poder remover uma serie' , async ({page , request}) => {
-
-    const serie = data.to_remove    
-    const safeTitle = serie.title.replace(/'/g, "''");
-    
-    const result = await executeSql(
-        `DELETE FROM public.tvshows WHERE title = '${safeTitle}';`
-    )
-    console.log('DELETE afetou:', result.rowCount)
-
+  test('deve remover uma série', { tag: '@SER0002' }, async ({ page, request }) => {
+    const serie = data.to_remove
+    await deleteSeries(serie.title)
     await request.api.postSerie(serie)
 
-    await page.login.do('admin@zombieplus.com', 'pwd123' , 'Admin')
-    await page.series.acessSeries()
+    await page.login.asAdmin()
+    await page.series.visit()
     await page.series.remove(serie.title)
-    //const message ='Filme removido com sucesso.'
-    //await page.popup.haveText(message)
-    
 
-})
+    await page.popup.haveText('Série removida com sucesso.')
+    await expect(page.getByRole('row', { name: serie.title })).toHaveCount(0)
+  })
 
-test ('nao deve cadastra quando os campos obrigatorios nao forem preenchidos' , async ({page})=>{
+  test(
+    'não deve cadastrar quando os campos obrigatórios não são preenchidos',
+    { tag: '@SER0003' },
+    async ({ page }) => {
+      await page.login.asAdmin()
+      await page.series.visit()
+      await page.series.goForm()
+      await page.series.submit()
 
-    await page.login.do('admin@zombieplus.com', 'pwd123', 'Admin')
-    await page.series.acessSeries()
-    await page.series.goForm()
-    await page.series.submit()
-
-    await page.series.alertHaveText([
+      await page.series.alertHaveText([
         'Campo obrigatório',
         'Campo obrigatório',
         'Campo obrigatório',
         'Campo obrigatório',
         'Campo obrigatório (apenas números)'
-    ])
+      ])
+    }
+  )
 
+  test(
+    'não deve cadastrar quando o título já existe',
+    { tag: '@SER0004' },
+    async ({ page, request }) => {
+      const serie = data.duplicate
+      await deleteSeries(serie.title)
+      await request.api.postSerie(serie)
 
-})
+      await page.login.asAdmin()
+      await page.series.visit()
+      await page.series.create(serie)
 
-test ('nao deve cadastra quando o titulo ja é duplicado' , async ({page,request})=>{
-    
-    const serie = data.duplicate
-    
-    const safeTitle = serie.title.replace(/'/g, "''");
-    const result = await executeSql(
-        `DELETE FROM public.tvshows WHERE title = '${safeTitle}';`
-    )
-    await request.api.postSerie(serie)
-    //console.log('DELETE afetou:', result.rowCount)
-    await page.login.do('admin@zombieplus.com', 'pwd123', 'Admin')
-    await page.series.acessSeries()
-    await page.series.create(serie)
-    const message =`O título '${serie.title}' já consta em nosso catálogo. Por favor, verifique se há necessidade de atualizações ou correções para este item.`
-    await page.popup.haveText(message)
+      await page.popup.haveText(
+        `O título '${serie.title}' já consta em nosso catálogo. Por favor, verifique se há necessidade de atualizações ou correções para este item.`
+      )
+    }
+  )
 
-}) 
-
-test ('deve realizar a busca pelo termo walking' , async({page,request})=>{
-
+  test('deve buscar séries pelo termo walking', { tag: '@SER0005' }, async ({ page, request }) => {
     const series = data.search
+    await deleteSeries(...series.data.map((serie) => serie.title))
 
-    for (const s of series.data) {
-        const safeTitle = s.title.replace(/'/g, "''");
-    
-        const result = await executeSql(
-            `DELETE FROM public.tvshows WHERE title = '${safeTitle}';`
-        )
-    
-        console.log('DELETE afetou:', result.rowCount)
+    for (const serie of series.data) {
+      await request.api.postSerie(serie)
     }
 
-    for (const s of series.data) {
-        await request.api.postSerie(s)
-    }
-
-    await page.login.do('admin@zombieplus.com', 'pwd123', 'Admin')
-    await page.series.acessSeries()
+    await page.login.asAdmin()
+    await page.series.visit()
     await page.series.search(series.input)
-    await page.series.tableHave(series.output)
 
-
+    await page.series.tableHave(series.outputs)
+  })
 })
