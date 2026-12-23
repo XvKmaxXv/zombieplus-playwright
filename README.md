@@ -10,7 +10,7 @@
 
 Automação de **testes E2E** com Playwright para o Zombie Plus, uma plataforma de streaming de filmes e séries de zumbi, com fila de espera para o público e painel administrativo do catálogo.
 
-> Projeto de estudo desenvolvido no curso **[Playwright Zombie Edition]([LINK DO CURSO])** (Udemy / QAx). A aplicação testada (pasta `apps/`), de autoria de Fernando Papito, e a base do projeto vêm do curso; a automação foi feita por mim.
+> Projeto de estudo desenvolvido no curso **[Playwright Zombie Edition](https://www.udemy.com/course/playwright-zombie/)** (Udemy / QAx). A aplicação testada (pasta `apps/`), de autoria de Fernando Papito, e a base do projeto vêm do curso; a automação foi feita por mim.
 
 ## Sumário
 
