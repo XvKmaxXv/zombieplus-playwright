@@ -19,6 +19,7 @@ Automação de **testes E2E** com Playwright para o Zombie Plus, uma plataforma 
 - [Estrutura do projeto](#estrutura-do-projeto)
 - [Como rodar](#como-rodar)
 - [CI/CD](#cicd)
+- [Boas práticas aplicadas](#boas-práticas-aplicadas)
 
 ## Stack
 
@@ -41,6 +42,8 @@ Automação de **testes E2E** com Playwright para o Zombie Plus, uma plataforma 
 | Login do administrador | 6 | Login com sucesso · senha incorreta · e-mail não cadastrado · campos obrigatórios |
 | Filmes | 5 | Cadastro · remoção · título duplicado · campos obrigatórios · busca |
 | Séries | 5 | Cadastro · remoção · título duplicado · campos obrigatórios · busca |
+
+Cada teste tem um ID como tag: `@LED` (fila de espera), `@LOG` (login), `@MOV` (filmes) e `@SER` (séries), seguidos de 4 dígitos.
 
 ## Estrutura do projeto
 
@@ -102,6 +105,9 @@ yarn test --project=chromium
 # Uma funcionalidade
 yarn test tests/e2e/movies.spec.js
 
+# Um cenário pelo ID
+yarn test --grep @MOV0001
+
 # Abrir o relatório HTML
 yarn report
 
@@ -122,10 +128,24 @@ Para usar a aplicação manualmente, rode `yarn api` e `yarn web` em terminais s
 | `DB_DATABASE` | Nome do banco | `zombieplus` |
 | `DB_USER` | Usuário do banco | `postgres` |
 | `DB_PASSWORD` | Senha do banco local | `pwd123` |
+| `ADMIN_EMAIL` | E-mail do administrador de treino | `admin@zombieplus.com` |
+| `ADMIN_PASSWORD` | Senha do administrador de treino | `pwd123` |
 
 ## CI/CD
 
 Os testes rodam no **GitHub Actions** a cada push e pull request na `main`: o workflow sobe o banco com Docker, cria as tabelas, inicia a API e o front e executa a suíte nos 3 navegadores. Também dá para rodar manualmente, escolhendo o navegador. O relatório HTML fica disponível como artefato de cada execução, na aba **Actions**.
+
+## Boas práticas aplicadas
+
+- **Ações por página** (`support/actions/`): os testes chamam `page.movies.create()` em vez de repetir locators
+- **Fixtures do Playwright** que entregam as páginas e a API prontas em cada teste
+- **Preparação via API**: os filmes, séries e leads de que o cenário precisa já existem antes de abrir a tela
+- **Limpeza direto no PostgreSQL**, com consultas parametrizadas, para a suíte poder rodar várias vezes
+- **Verificação do efeito, não só da mensagem**: depois de remover, o teste confere que o item saiu da lista
+- **Massa de dados centralizada** em JSON, e Faker para os leads
+- **IDs como tag**, para rodar um cenário pelo ID sem mudar o título
+- **Execução em 3 navegadores**, com banco, API e front reais, sem mock
+- URLs, banco e login de treino fora do código, em variáveis de ambiente
 
 ---
 
