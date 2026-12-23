@@ -11,14 +11,14 @@ export class Series {
         await this.page.locator('#title').fill(serie.title)
         //await this.page.locator('#overview').fill(overview)
         await this.page.getByLabel('Sinopse').fill(serie.overview)
-        await this.page.locator('#select_company_id .react-select__indicator')
+        await this.page.locator('#select_company_id .react-select__dropdown-indicator')
             .click()
 
         await this.page.locator('.react-select__option')
             .filter({ hasText: serie.company })
             .click()
 
-        await this.page.locator('#select_year .react-select__indicator')
+        await this.page.locator('#select_year .react-select__dropdown-indicator')
             .click()
 
         await this.page.locator('.react-select__option')
