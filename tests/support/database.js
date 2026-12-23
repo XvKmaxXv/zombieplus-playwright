@@ -1,41 +1,29 @@
-require('dotenv').config()
-const {Pool} = require('pg')
+const { Pool } = require('pg')
 
-
-
-const DbConfig = {
-    user: process.env.DB_USER,
-    host: process.env.DB_HOST, 
+async function executeSql(sql, params) {
+  const pool = new Pool({
+    host: process.env.DB_HOST,
+    port: process.env.DB_PORT,
     database: process.env.DB_DATABASE,
-    password:  process.env.DB_PASSWORD, 
-    port:  process.env.DB_PORT
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD
+  })
+
+  try {
+    return await pool.query(sql, params)
+  } finally {
+    await pool.end()
+  }
 }
 
-export async function executeSql(sqlScript) {
-    const pool = new Pool(DbConfig)
-    const client = await pool.connect()
+export async function deleteLeads() {
+  await executeSql('DELETE FROM public.leads')
+}
 
+export async function deleteMovies(...titles) {
+  await executeSql('DELETE FROM public.movies WHERE title = ANY($1)', [titles])
+}
 
-    try {
-        
-
-        const result = await client.query(sqlScript)
-        console.log(result.rows + sqlScript)
-
-        return result
-    
-    }
-    catch (error) {
-        console.log('Erro ao executar SQL:')
-        console.log('Mensagem:', error.message)  // sempre existe
-        console.log('Código:', error.code || 'N/A')
-        console.log('Detalhe:', error.detail || 'N/A')
-        console.log('Stack:', error.stack)       // para ver de onde veio
-        throw error
-    }
-    finally {
-        client.release()
-        await pool.end()
-    }
-
+export async function deleteSeries(...titles) {
+  await executeSql('DELETE FROM public.tvshows WHERE title = ANY($1)', [titles])
 }
