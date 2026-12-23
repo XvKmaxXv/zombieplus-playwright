@@ -1,5 +1,7 @@
 # Zombie Plus: testes E2E com Playwright
 
+![Banner do curso Playwright Zombie Edition](https://raw.githubusercontent.com/qaxperience/thumbnails/main/playwright-zombie.png)
+
 ![E2E Tests](https://github.com/XvKmaxXv/zombieplus-playwright/actions/workflows/e2e-tests.yml/badge.svg?branch=main)
 ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
