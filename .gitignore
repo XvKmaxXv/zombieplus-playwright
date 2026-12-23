@@ -1,11 +1,24 @@
+# Dependências
+node_modules/
 
 # Playwright
-node_modules/
 /test-results/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
-*.html
-*.lock
+
+# Variáveis de ambiente
 .env
+
+# Imagens enviadas para a API durante os testes
+apps/api/uploads/**
+!apps/api/uploads/**/
+!apps/api/uploads/**/.gitkeep
+
+# Logs
+*.log
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
