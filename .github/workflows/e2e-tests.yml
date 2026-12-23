@@ -1,0 +1,78 @@
+name: E2E Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      browser:
+        description: 'Navegador'
+        type: choice
+        required: true
+        default: all
+        options: [all, chromium, firefox, webkit]
+
+jobs:
+  e2e-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      BROWSER: ${{ inputs.browser || 'all' }}
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v6
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: yarn
+          cache-dependency-path: '**/yarn.lock'
+
+      - name: Instalar dependências
+        run: |
+          yarn install --frozen-lockfile
+          yarn --cwd apps/api install --frozen-lockfile
+          yarn --cwd apps/web install --frozen-lockfile
+
+      - name: Criar os arquivos .env
+        run: |
+          cp .env.example .env
+          cp apps/api/.env.example apps/api/.env
+
+      - name: Subir o banco
+        run: yarn db:up
+
+      - name: Criar as tabelas e os dados iniciais
+        run: yarn db:reset
+
+      - name: Instalar os navegadores
+        run: |
+          if [ "$BROWSER" = "all" ]; then
+            yarn playwright install --with-deps
+          else
+            yarn playwright install --with-deps "$BROWSER"
+          fi
+
+      - name: Rodar os testes E2E
+        run: |
+          if [ "$BROWSER" = "all" ]; then
+            yarn test
+          else
+            yarn test --project="$BROWSER"
+          fi
+
+      - name: Publicar o relatório
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: playwright-report-${{ env.BROWSER }}
+          path: playwright-report/
+          retention-days: 14
+
+      - name: Logs do banco em caso de falha
+        if: failure()
+        run: docker compose logs database
