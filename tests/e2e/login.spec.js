@@ -1,52 +1,46 @@
-const { test } = require('../support')
+import { test } from '../support'
 
+const invalidCredentials =
+  'Ocorreu um erro ao tentar efetuar o login. Por favor, verifique suas credenciais e tente novamente.'
 
-test('Deve Logar como administrador' , async ({page})=> {
-
+test.describe('Login do administrador', () => {
+  test.beforeEach(async ({ page }) => {
     await page.login.visit()
-    await page.login.submit('admin@zombieplus.com' , 'pwd123')
-    await page.login.isLoggedIn('Admin') 
+  })
 
-})
+  test('deve entrar como administrador', { tag: '@LOG0001' }, async ({ page }) => {
+    await page.login.submit(process.env.ADMIN_EMAIL, process.env.ADMIN_PASSWORD)
 
-test('Logar com email e senha errado' , async ({page})=> {
+    await page.login.isLoggedIn('Admin')
+  })
 
-    await page.login.visit()
-    await page.login.submit('admin@zombieplus.com' , 'pwd1234')
-    
-    const message = 'Ocorreu um erro ao tentar efetuar o login. Por favor, verifique suas credenciais e tente novamente.'
-    await page.popup.haveText(message)
-})
+  test('não deve entrar com a senha incorreta', { tag: '@LOG0002' }, async ({ page }) => {
+    await page.login.submit(process.env.ADMIN_EMAIL, 'senha-incorreta')
 
-test('Logar com email em braco' , async ({page})=> {
+    await page.popup.haveText(invalidCredentials)
+  })
 
-    await page.login.visit()
-    await page.login.submit('' , '123')
-    
-    const message = 'Campo obrigatório'
-    await page.login.alertHaveText(message)
-})
+  test('não deve entrar quando o e-mail não é preenchido', { tag: '@LOG0003' }, async ({ page }) => {
+    await page.login.submit('', 'senha-qualquer')
 
-test('Logar com senha em branco' , async ({page})=> {
+    await page.login.alertHaveText('Campo obrigatório')
+  })
 
-    await page.login.visit()
-    await page.login.submit('papi@gmail.com' , '')
-    const message = 'Campo obrigatório'
-    await page.login.alertHaveText(message)
-})
+  test('não deve entrar quando a senha não é preenchida', { tag: '@LOG0004' }, async ({ page }) => {
+    await page.login.submit(process.env.ADMIN_EMAIL, '')
 
-test('Logar com email e senha em branco' , async ({page})=> {
+    await page.login.alertHaveText('Campo obrigatório')
+  })
 
-    await page.login.visit()
-    await page.login.submit('' , '')
-    await page.login.alertHaveText(['Campo obrigatório' , 'Campo obrigatório'] )
-})
+  test('não deve entrar quando nenhum campo é preenchido', { tag: '@LOG0005' }, async ({ page }) => {
+    await page.login.submit('', '')
 
-test('Logar com credenciais incorretas.' , async ({page})=> {
+    await page.login.alertHaveText(['Campo obrigatório', 'Campo obrigatório'])
+  })
 
-    await page.login.visit()
-    await page.login.submit('www.matheus@teste.com' , '123')
+  test('não deve entrar com um e-mail não cadastrado', { tag: '@LOG0006' }, async ({ page }) => {
+    await page.login.submit('nao.cadastrado@example.com', 'senha-qualquer')
 
-    const message = 'Ocorreu um erro ao tentar efetuar o login. Por favor, verifique suas credenciais e tente novamente.'
-    await page.popup.haveText(message)
+    await page.popup.haveText(invalidCredentials)
+  })
 })
