@@ -21,7 +21,9 @@ export class Movies {
     await this.selectOption('#select_company_id', movie.company)
     await this.selectOption('#select_year', movie.release_year)
 
-    await this.page.locator('input[name=cover]').setInputFiles('tests/support/fixtures' + movie.cover)
+    await this.page
+      .locator('input[name=cover]')
+      .setInputFiles('tests/support/fixtures' + movie.cover)
 
     if (movie.featured) {
       await this.page.locator('.featured .react-switch').click()

@@ -61,7 +61,7 @@ test.describe('Filmes', () => {
 
   test('deve buscar filmes pelo termo zumbi', { tag: '@MOV0005' }, async ({ page, request }) => {
     const movies = data.search
-    await deleteMovies(...movies.data.map((movie) => movie.title))
+    await deleteMovies(...movies.data.map(movie => movie.title))
 
     for (const movie of movies.data) {
       await request.api.postMovie(movie)

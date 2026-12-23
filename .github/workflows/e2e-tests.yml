@@ -38,6 +38,9 @@ jobs:
           yarn --cwd apps/api install --frozen-lockfile
           yarn --cwd apps/web install --frozen-lockfile
 
+      - name: Conferir a formatação
+        run: yarn format:check
+
       - name: Criar os arquivos .env
         run: |
           cp .env.example .env

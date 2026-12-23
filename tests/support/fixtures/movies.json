@@ -25,11 +25,7 @@
   },
   "search": {
     "input": "zumbi",
-    "outputs": [
-      "Zumbilândia",
-      "Orgulho e Preconceito e Zumbis",
-      "Meu Namorado é um Zumbi"
-    ],
+    "outputs": ["Zumbilândia", "Orgulho e Preconceito e Zumbis", "Meu Namorado é um Zumbi"],
     "data": [
       {
         "title": "Zumbilândia",

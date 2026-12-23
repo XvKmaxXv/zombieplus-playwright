@@ -15,7 +15,9 @@
     "db:down": "docker compose down",
     "db:reset": "yarn --cwd apps/api db:reset",
     "test": "playwright test",
-    "report": "playwright show-report"
+    "report": "playwright show-report",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "dotenv": "^17.2.4"
@@ -24,6 +26,7 @@
     "@faker-js/faker": "^10.2.0",
     "@playwright/test": "1.66.0",
     "@types/node": "^25.1.0",
-    "pg": "^8.18.0"
+    "pg": "^8.18.0",
+    "prettier": "^3.10.3"
   }
 }

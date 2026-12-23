@@ -50,10 +50,7 @@
   },
   "search": {
     "input": "walking",
-    "outputs": [
-      "The Walking Dead",
-      "Fear the Walking Dead"
-    ],
+    "outputs": ["The Walking Dead", "Fear the Walking Dead"],
     "data": [
       {
         "title": "The Walking Dead",

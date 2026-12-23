@@ -5,7 +5,7 @@ import data from '../support/fixtures/series.json'
 test.describe('Séries', () => {
   test('deve cadastrar novas séries', { tag: '@SER0001' }, async ({ page }) => {
     const series = data.create.data
-    await deleteSeries(...series.map((serie) => serie.title))
+    await deleteSeries(...series.map(serie => serie.title))
 
     await page.login.asAdmin()
     await page.series.visit()
@@ -69,7 +69,7 @@ test.describe('Séries', () => {
 
   test('deve buscar séries pelo termo walking', { tag: '@SER0005' }, async ({ page, request }) => {
     const series = data.search
-    await deleteSeries(...series.data.map((serie) => serie.title))
+    await deleteSeries(...series.data.map(serie => serie.title))
 
     for (const serie of series.data) {
       await request.api.postSerie(serie)
