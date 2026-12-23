@@ -46,7 +46,7 @@ test('nao deve cadastrar um lead quando o email ja existe', async ({ page , requ
 test('nao deve cadastrar com email incorreto', async ({ page }) => {
   await page.leads.visit()
   await page.leads.openModal()
-  await page.leads.submitLeadForm('Matheus Peyerl','matheusdatamais.com.br')
+  await page.leads.submitLeadForm('Matheus Peyerl','lead.testeexample.com')
   await page.leads.alertHaveText('Email incorreto')
 
   
@@ -55,7 +55,7 @@ test('nao deve cadastrar com email incorreto', async ({ page }) => {
 test('nao deve cadastrar quando o nome nao é preenchido', async ({ page }) => {
   await page.leads.visit()
   await page.leads.openModal()
-  await page.leads.submitLeadForm('','matheus@datamais.com.br')
+  await page.leads.submitLeadForm('','lead.teste@example.com')
   await page.leads.alertHaveText('Campo obrigatório')
 
   

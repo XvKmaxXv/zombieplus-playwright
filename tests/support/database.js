@@ -31,6 +31,7 @@ export async function executeSql(sqlScript) {
         console.log('Código:', error.code || 'N/A')
         console.log('Detalhe:', error.detail || 'N/A')
         console.log('Stack:', error.stack)       // para ver de onde veio
+        throw error
     }
     finally {
         client.release()

@@ -1,7 +1,7 @@
 const {test: base , expect} = require('@playwright/test')
 
 const {Login} = require('./actions/Login')
-const {Popup} = require('./actions/components')
+const {Popup} = require('./actions/Components')
 const {Movies} = require ('./actions/Movies')
 const {Leads} = require('./actions/Leads')
 const {Api} = require('./api')

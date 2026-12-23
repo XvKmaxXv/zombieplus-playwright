@@ -1,16 +1,29 @@
 {
-  "name": "zombieplus",
+  "name": "zombieplus-playwright",
   "version": "1.0.0",
+  "description": "Testes E2E do Zombie Plus com Playwright",
   "main": "index.js",
+  "author": "Fernando Papito",
+  "contributors": [
+    "Matheus Peyerl (automação dos testes)"
+  ],
   "license": "MIT",
-  "devDependencies": {
-    "@faker-js/faker": "^10.2.0",
-    "@playwright/test": "1.58.1",
-    "@types/node": "^25.1.0",
-    "pg": "^8.18.0"
+  "scripts": {
+    "api": "yarn --cwd apps/api dev",
+    "web": "yarn --cwd apps/web dev",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "db:reset": "yarn --cwd apps/api db:reset",
+    "test": "playwright test",
+    "report": "playwright show-report"
   },
-  "scripts": {},
   "dependencies": {
     "dotenv": "^17.2.4"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^10.2.0",
+    "@playwright/test": "1.66.0",
+    "@types/node": "^25.1.0",
+    "pg": "^8.18.0"
   }
 }
