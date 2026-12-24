@@ -27,6 +27,7 @@ test.describe('Séries', () => {
     await page.series.remove(serie.title)
 
     await page.popup.haveText('Série removida com sucesso.')
+    await page.popup.clickOk()
     await expect(page.getByRole('row', { name: serie.title })).toHaveCount(0)
   })
 

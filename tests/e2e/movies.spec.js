@@ -22,6 +22,7 @@ test.describe('Filmes', () => {
     await page.movies.remove(movie.title)
 
     await page.popup.haveText('Filme removido com sucesso.')
+    await page.popup.clickOk()
     await expect(page.getByRole('row', { name: movie.title })).toHaveCount(0)
   })
 

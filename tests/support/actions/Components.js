@@ -11,5 +11,6 @@ export class Popup {
 
   async clickOk() {
     await this.page.getByRole('button', { name: 'Ok' }).click()
+    await expect(this.page.locator('.swal2-container')).toHaveCount(0)
   }
 }
