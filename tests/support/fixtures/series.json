@@ -17,6 +17,24 @@
     "cover": "/covers/series/black-summer.png",
     "seasons": 2
   },
+  "featured": {
+    "title": "Kingdom",
+    "overview": "Na Coreia feudal, uma misteriosa praga transforma pessoas em zumbis, enquanto o príncipe herdeiro investiga uma conspiração política em meio ao caos.",
+    "company": "Paramount Pictures",
+    "release_year": 2019,
+    "featured": true,
+    "cover": "/covers/series/kingdom.jpg",
+    "seasons": 2
+  },
+  "not_featured": {
+    "title": "Black Summer",
+    "overview": "Nos primeiros dias de um apocalipse zumbi, uma mãe embarca em uma jornada brutal para reencontrar sua filha desaparecida.",
+    "company": "Walt Disney Studios",
+    "release_year": 2019,
+    "featured": false,
+    "cover": "/covers/series/black-summer.png",
+    "seasons": 2
+  },
   "create": {
     "data": [
       {
