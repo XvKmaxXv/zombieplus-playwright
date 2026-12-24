@@ -1,7 +1,6 @@
 import { faker } from '@faker-js/faker'
 import { test, expect } from '../support'
 import { deleteLeads } from '../support/database'
-import { postLead } from '../support/api/index'
 
 test.describe('Gestão de leads', () => {
   test.beforeAll(async () => {
@@ -31,6 +30,7 @@ test.describe('Gestão de leads', () => {
     await page.leadsAdmin.visit()
     await page.leadsAdmin.search(leadSecond.email)
 
+    await expect(page.getByRole('row')).toHaveCount(1)
     await expect(page.getByRole('row', { name: leadSecond.email })).toContainText(leadSecond.name)
   })
 
