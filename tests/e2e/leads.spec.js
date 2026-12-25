@@ -70,4 +70,20 @@ test.describe('Fila de espera', () => {
       await page.leads.alertHaveText(['Campo obrigatório', 'Campo obrigatório'])
     }
   )
+
+  // Bug: a fila aceita o mesmo e-mail em letras maiúsculas
+  test.fail(
+    'não deve cadastrar o mesmo e-mail em letras maiúsculas',
+    { tag: '@LED0007' },
+    async ({ page, request }) => {
+      const lead = { name: faker.person.fullName(), email: faker.internet.email().toLowerCase() }
+      await request.api.postLead(lead)
+
+      await page.leads.submitLeadForm(lead.name, lead.email.toUpperCase())
+
+      await page.popup.haveText(
+        'Verificamos que o endereço de e-mail fornecido já consta em nossa lista de espera. Isso significa que você está um passo mais perto de aproveitar nossos serviços.'
+      )
+    }
+  )
 })
