@@ -73,4 +73,19 @@ test.describe('Filmes', () => {
 
     await page.movies.tableHave(movies.outputs)
   })
+
+  test(
+    'deve avisar quando nenhum filme é encontrado',
+    { tag: '@MOV0006' },
+    async ({ page, request }) => {
+      const movie = data.create
+      await deleteMovies(movie.title)
+      await request.api.postMovie(movie)
+
+      await page.login.asAdmin()
+      await page.movies.search('Filme Ficticio')
+
+      await expect(page.getByText('Nenhum registro encontrado!')).toBeVisible()
+    }
+  )
 })

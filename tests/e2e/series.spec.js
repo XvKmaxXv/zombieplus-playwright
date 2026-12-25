@@ -82,4 +82,20 @@ test.describe('Séries', () => {
 
     await page.series.tableHave(series.outputs)
   })
+
+  test(
+    'deve avisar quando nenhuma série é encontrada',
+    { tag: '@SER0006' },
+    async ({ page, request }) => {
+      const serie = data.featured
+      await deleteSeries(serie.title)
+      await request.api.postSerie(serie)
+
+      await page.login.asAdmin()
+      await page.series.visit()
+      await page.series.search('Serie Ficticia')
+
+      await expect(page.getByText('Nenhum registro encontrado!')).toBeVisible()
+    }
+  )
 })
