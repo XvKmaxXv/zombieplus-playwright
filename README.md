@@ -2,7 +2,7 @@
 
 ![Banner do curso Playwright Zombie Edition](https://raw.githubusercontent.com/qaxperience/thumbnails/main/playwright-zombie.png)
 
-![E2E Tests](https://github.com/XvKmaxXv/zombieplus-playwright/actions/workflows/e2e-tests.yml/badge.svg?branch=main)
+![E2E Tests](https://github.com/matheus-peyerl/zombieplus-playwright/actions/workflows/e2e-tests.yml/badge.svg?branch=main)
 ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
@@ -83,7 +83,7 @@ zombieplus-playwright/
 ### Instalação
 
 ```bash
-git clone https://github.com/XvKmaxXv/zombieplus-playwright.git
+git clone https://github.com/matheus-peyerl/zombieplus-playwright.git
 cd zombieplus-playwright
 yarn install
 yarn --cwd apps/api install
@@ -192,4 +192,4 @@ O curso cobre 22 cenários de leads, login, filmes e séries. Por conta própria
 
 ---
 
-Feito por **Matheus Peyerl** · [LinkedIn](https://www.linkedin.com/in/matheus-peyerl) · [GitHub](https://github.com/XvKmaxXv)
+Feito por **Matheus Peyerl** · [LinkedIn](https://www.linkedin.com/in/matheus-peyerl) · [GitHub](https://github.com/matheus-peyerl)
