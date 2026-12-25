@@ -5,7 +5,7 @@ import data from '../support/fixtures/series.json'
 test.describe('Séries', () => {
   test('deve cadastrar novas séries', { tag: '@SER0001' }, async ({ page }) => {
     const series = data.create.data
-    await deleteSeries(...series.map((serie) => serie.title))
+    await deleteSeries(...series.map(serie => serie.title))
 
     await page.login.asAdmin()
     await page.series.visit()
@@ -27,6 +27,7 @@ test.describe('Séries', () => {
     await page.series.remove(serie.title)
 
     await page.popup.haveText('Série removida com sucesso.')
+    await page.popup.clickOk()
     await expect(page.getByRole('row', { name: serie.title })).toHaveCount(0)
   })
 
@@ -69,7 +70,7 @@ test.describe('Séries', () => {
 
   test('deve buscar séries pelo termo walking', { tag: '@SER0005' }, async ({ page, request }) => {
     const series = data.search
-    await deleteSeries(...series.data.map((serie) => serie.title))
+    await deleteSeries(...series.data.map(serie => serie.title))
 
     for (const serie of series.data) {
       await request.api.postSerie(serie)
@@ -81,4 +82,20 @@ test.describe('Séries', () => {
 
     await page.series.tableHave(series.outputs)
   })
+
+  test(
+    'deve avisar quando nenhuma série é encontrada',
+    { tag: '@SER0006' },
+    async ({ page, request }) => {
+      const serie = data.featured
+      await deleteSeries(serie.title)
+      await request.api.postSerie(serie)
+
+      await page.login.asAdmin()
+      await page.series.visit()
+      await page.series.search('Serie Ficticia')
+
+      await expect(page.getByText('Nenhum registro encontrado!')).toBeVisible()
+    }
+  )
 })

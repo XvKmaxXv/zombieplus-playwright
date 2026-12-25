@@ -23,13 +23,25 @@
     "featured": true,
     "cover": "/covers/movies/exterminio.jpg"
   },
+  "featured": {
+    "title": "Extermínio",
+    "overview": "Um vírus transforma as pessoas em raivosos assassinos. Um grupo tenta sobreviver na desolada Londres.",
+    "company": "Fox Entertainment",
+    "release_year": 2002,
+    "featured": true,
+    "cover": "/covers/movies/exterminio.jpg"
+  },
+  "not_featured": {
+    "title": "A Noite dos Mortos-Vivos",
+    "overview": "Um grupo de pessoas fica preso em uma casa enquanto zumbis canibais famintos cercam o local.",
+    "company": "Sony Pictures",
+    "release_year": 1968,
+    "featured": false,
+    "cover": "/covers/movies/mortos-vivos-2.jpg"
+  },
   "search": {
     "input": "zumbi",
-    "outputs": [
-      "Zumbilândia",
-      "Orgulho e Preconceito e Zumbis",
-      "Meu Namorado é um Zumbi"
-    ],
+    "outputs": ["Zumbilândia", "Orgulho e Preconceito e Zumbis", "Meu Namorado é um Zumbi"],
     "data": [
       {
         "title": "Zumbilândia",

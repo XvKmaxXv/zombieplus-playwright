@@ -20,11 +20,15 @@ test.describe('Login do administrador', () => {
     await page.popup.haveText(invalidCredentials)
   })
 
-  test('não deve entrar quando o e-mail não é preenchido', { tag: '@LOG0003' }, async ({ page }) => {
-    await page.login.submit('', 'senha-qualquer')
+  test(
+    'não deve entrar quando o e-mail não é preenchido',
+    { tag: '@LOG0003' },
+    async ({ page }) => {
+      await page.login.submit('', 'senha-qualquer')
 
-    await page.login.alertHaveText('Campo obrigatório')
-  })
+      await page.login.alertHaveText('Campo obrigatório')
+    }
+  )
 
   test('não deve entrar quando a senha não é preenchida', { tag: '@LOG0004' }, async ({ page }) => {
     await page.login.submit(process.env.ADMIN_EMAIL, '')
@@ -32,11 +36,15 @@ test.describe('Login do administrador', () => {
     await page.login.alertHaveText('Campo obrigatório')
   })
 
-  test('não deve entrar quando nenhum campo é preenchido', { tag: '@LOG0005' }, async ({ page }) => {
-    await page.login.submit('', '')
+  test(
+    'não deve entrar quando nenhum campo é preenchido',
+    { tag: '@LOG0005' },
+    async ({ page }) => {
+      await page.login.submit('', '')
 
-    await page.login.alertHaveText(['Campo obrigatório', 'Campo obrigatório'])
-  })
+      await page.login.alertHaveText(['Campo obrigatório', 'Campo obrigatório'])
+    }
+  )
 
   test('não deve entrar com um e-mail não cadastrado', { tag: '@LOG0006' }, async ({ page }) => {
     await page.login.submit('nao.cadastrado@example.com', 'senha-qualquer')

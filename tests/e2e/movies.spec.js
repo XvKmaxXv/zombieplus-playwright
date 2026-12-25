@@ -22,6 +22,7 @@ test.describe('Filmes', () => {
     await page.movies.remove(movie.title)
 
     await page.popup.haveText('Filme removido com sucesso.')
+    await page.popup.clickOk()
     await expect(page.getByRole('row', { name: movie.title })).toHaveCount(0)
   })
 
@@ -61,7 +62,7 @@ test.describe('Filmes', () => {
 
   test('deve buscar filmes pelo termo zumbi', { tag: '@MOV0005' }, async ({ page, request }) => {
     const movies = data.search
-    await deleteMovies(...movies.data.map((movie) => movie.title))
+    await deleteMovies(...movies.data.map(movie => movie.title))
 
     for (const movie of movies.data) {
       await request.api.postMovie(movie)
@@ -72,4 +73,19 @@ test.describe('Filmes', () => {
 
     await page.movies.tableHave(movies.outputs)
   })
+
+  test(
+    'deve avisar quando nenhum filme é encontrado',
+    { tag: '@MOV0006' },
+    async ({ page, request }) => {
+      const movie = data.create
+      await deleteMovies(movie.title)
+      await request.api.postMovie(movie)
+
+      await page.login.asAdmin()
+      await page.movies.search('Filme Ficticio')
+
+      await expect(page.getByText('Nenhum registro encontrado!')).toBeVisible()
+    }
+  )
 })

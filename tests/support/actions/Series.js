@@ -26,7 +26,9 @@ export class Series {
     await this.selectOption('#select_year', serie.release_year)
 
     await this.page.getByLabel('Temporadas').fill(serie.seasons.toString())
-    await this.page.locator('input[name=cover]').setInputFiles('tests/support/fixtures' + serie.cover)
+    await this.page
+      .locator('input[name=cover]')
+      .setInputFiles('tests/support/fixtures' + serie.cover)
 
     if (serie.featured) {
       await this.page.locator('.featured .react-switch').click()
